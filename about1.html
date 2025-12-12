@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Collectif</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+        }
+        .navbar {
+            background-color: #333;
+            padding: 10px;
+            text-align: center;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            margin: 0 10px;
+            display: inline-block;
+            font-size: 18px;
+        }
+        .navbar a:hover {
+            background-color: #575757;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+        }
+        .forum-section {
+            background-color: #fff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .message {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .message:last-child {
+            border-bottom: none;
+        }
+        .message p {
+            margin: 5px 0;
+        }
+        .message-time {
+            color: #777;
+            font-size: 0.9em;
+        }
+        .add-message {
+            margin-top: 20px;
+        }
+        .add-message input, .add-message textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .add-message button {
+            background-color: #333;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .add-message button:hover {
+            background-color: #555;
+        }
+        .about-section {
+            background-color: #fff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="#">Forum Collectif - Plateforme Éducative</a>
+        <a href="#">Accueil</a>
+        <a href="#about">À propos</a> <!-- Lien vers la section "À propos" -->
+        <a href="#">Contact</a>
+    </div>
+
+    <div class="container">
+        <div class="forum-section">
+            <h2>Discussions</h2>
+
+            <div class="message">
+                <p><strong>Utilisateur 1:</strong> Quel est le meilleur langage pour débuter en programmation ?</p>
+                <p class="message-time">Posté le 10 mai 2025 à 14:30</p>
+            </div>
+
+            <div class="message">
+                <p><strong>Utilisateur 2:</strong> Je pense que Python est un bon choix pour commencer. Il est simple et largement utilisé.</p>
+                <p class="message-time">Posté le 10 mai 2025 à 14:45</p>
+            </div>
+
+            <!-- Formulaire pour ajouter un message -->
+            <div class="add-message">
+                <h3>Ajouter un message</h3>
+                <input type="text" id="username" placeholder="Votre nom">
+                <textarea id="message" placeholder="Votre message..." rows="4"></textarea>
+                <button onclick="addMessage()">Envoyer</button>
+            </div>
+        </div>
+
+        <!-- Section "À propos" -->
+        <div id="about" class="about-section">
+            <h2>À propos du Forum</h2>
+            <p>Le Forum Collectif est une plateforme éducative qui permet aux étudiants et aux enseignants de discuter et de partager des connaissances sur des sujets variés, principalement dans le domaine de l'éducation. C'est un lieu d'échange où chacun peut poser des questions, apporter des réponses, et contribuer à une communauté d'apprentissage en ligne.</p>
+            <p>Notre objectif est de favoriser l'entraide et la collaboration entre les participants, tout en créant un environnement d'apprentissage interactif et dynamique.</p>
+        </div>
+    </div>
+
+    <script>
+        function addMessage() {
+            const username = document.getElementById('username').value;
+            const message = document.getElementById('message').value;
+            const messageContainer = document.querySelector('.forum-section');
+
+            if (username && message) {
+                const newMessage = document.createElement('div');
+                newMessage.classList.add('message');
+                const currentDate = new Date();
+                const formattedDate = currentDate.toLocaleDateString() + ' à ' + currentDate.toLocaleTimeString();
+
+                newMessage.innerHTML = `
+                    <p><strong>${username}:</strong> ${message}</p>
+                    <p class="message-time">Posté le ${formattedDate}</p>
+                `;
+
+                messageContainer.insertBefore(newMessage, messageContainer.lastElementChild);
+                document.getElementById('username').value = '';
+                document.getElementById('message').value = '';
+            } else {
+                alert("Veuillez entrer votre nom et un message.");
+            }
+        }
+    </script>
+
+</body>
+</html>

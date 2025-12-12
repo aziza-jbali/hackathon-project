@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Collectif</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 0; }
+        .container { width: 80%; margin: 0 auto; padding-top: 20px; }
+        .forum-section { background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        .message { padding: 10px; border-bottom: 1px solid #ddd; }
+        .message p { margin: 5px 0; }
+        .message-time { color: #777; font-size: 0.9em; }
+        .add-message input, .add-message textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; font-size: 1em; }
+        .add-message button { background-color: #333; color: white; padding: 10px 15px; border: none; cursor: pointer; }
+        .add-message button:hover { background-color: #555; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="forum-section">
+        <h2>Discussions</h2>
+
+        <% messages.forEach(function(message) { %>
+            <div class="message">
+                <p><strong><%= message.username %>:</strong> <%= message.message %></p>
+                <p class="message-time">Posté le <%= message.date.toLocaleString() %></p>
+            </div>
+        <% }); %>
+
+        <div class="add-message">
+            <h3>Ajouter un message</h3>
+            <form action="/add-message" method="POST">
+                <input type="text" name="username" placeholder="Votre nom" required>
+                <textarea name="message" placeholder="Votre message..." rows="4" required></textarea>
+                <button type="submit">Envoyer</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

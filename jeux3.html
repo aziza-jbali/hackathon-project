@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Classer les planètes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #eef2f3;
+    }
+    h1 {
+      color: #333;
+    }
+    #planets, #dropzone {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 20px 0;
+      min-height: 100px;
+      padding: 10px;
+      border: 2px dashed #ccc;
+      border-radius: 10px;
+      background-color: #fff;
+    }
+    .planet {
+      margin: 10px;
+      padding: 10px 20px;
+      background-color: #4caf50;
+      color: white;
+      border-radius: 5px;
+      cursor: grab;
+      user-select: none;
+    }
+    .planet.dragging {
+      opacity: 0.5;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    #result {
+      font-weight: bold;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌞 Classe les planètes du Soleil vers l’extérieur</h1>
+  <p>Fais glisser les planètes dans le bon ordre : du plus proche au plus éloigné du Soleil.</p>
+
+  <div id="planets">
+    <div class="planet" draggable="true">Jupiter</div>
+    <div class="planet" draggable="true">Mercure</div>
+    <div class="planet" draggable="true">Terre</div>
+    <div class="planet" draggable="true">Mars</div>
+    <div class="planet" draggable="true">Saturne</div>
+    <div class="planet" draggable="true">Neptune</div>
+    <div class="planet" draggable="true">Uranus</div>
+    <div class="planet" draggable="true">Vénus</div>
+  </div>
+
+  <h3>Zone de classement :</h3>
+  <div id="dropzone"></div>
+
+  <button onclick="checkOrder()">Vérifier l'ordre</button>
+  <p id="result"></p>
+
+  <script>
+    const correctOrder = ["Mercure", "Vénus", "Terre", "Mars", "Jupiter", "Saturne", "Uranus", "Neptune"];
+
+    const planets = document.querySelectorAll('.planet');
+    const dropzone = document.getElementById('dropzone');
+    const startzone = document.getElementById('planets');
+
+    planets.forEach(planet => {
+      planet.addEventListener('dragstart', (e) => {
+        planet.classList.add('dragging');
+        e.dataTransfer.setData("text/plain", planet.textContent);
+      });
+
+      planet.addEventListener('dragend', () => {
+        planet.classList.remove('dragging');
+      });
+    });
+
+    [dropzone, startzone].forEach(zone => {
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+      });
+
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const data = e.dataTransfer.getData("text/plain");
+        const dragged = [...document.querySelectorAll('.planet')].find(p => p.textContent === data);
+        if (dragged) zone.appendChild(dragged);
+      });
+    });
+
+    function checkOrder() {
+      const placed = Array.from(dropzone.children).map(p => p.textContent);
+      if (placed.length !== correctOrder.length) {
+        document.getElementById('result').textContent = "❌ Classe toutes les planètes d'abord.";
+        document.getElementById('result').style.color = "orange";
+        return;
+      }
+      const correct = placed.every((p, i) => p === correctOrder[i]);
+      const result = document.getElementById('result');
+      if (correct) {
+        result.textContent = "✅ Bravo ! L'ordre est correct.";
+        result.style.color = "green";
+      } else {
+        result.textContent = "❌ Mauvais ordre. Réessaie !";
+        result.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>

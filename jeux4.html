@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Jeu de vocabulaire anglais</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      color: #333;
+    }
+    .question {
+      font-size: 24px;
+      margin: 20px 0;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧠 Vocabulaire Anglais</h1>
+  <p class="question" id="word">Loading...</p>
+
+  <div class="options" id="options"></div>
+
+  <p id="result"></p>
+  <button onclick="nextQuestion()">Mot suivant</button>
+
+  <script>
+    const words = [
+      { english: "Apple", correct: "Pomme", options: ["Pomme", "Banane", "Orange", "Raisin"] },
+      { english: "Dog", correct: "Chien", options: ["Chat", "Cheval", "Chien", "Oiseau"] },
+      { english: "Chair", correct: "Chaise", options: ["Table", "Lit", "Chaise", "Canapé"] },
+      { english: "House", correct: "Maison", options: ["Appartement", "Bureau", "Maison", "École"] },
+      { english: "Water", correct: "Eau", options: ["Feu", "Eau", "Air", "Terre"] }
+    ];
+
+    let current = 0;
+
+    function loadQuestion() {
+      const word = words[current];
+      document.getElementById('word').textContent = `Que veut dire "${word.english}" ?`;
+      const optionsDiv = document.getElementById('options');
+      optionsDiv.innerHTML = '';
+
+      word.options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(option);
+        optionsDiv.appendChild(btn);
+      });
+
+      document.getElementById('result').textContent = '';
+    }
+
+    function checkAnswer(selected) {
+      const correct = words[current].correct;
+      const result = document.getElementById('result');
+      if (selected === correct) {
+        result.textContent = "✅ Bonne réponse !";
+        result.style.color = "green";
+      } else {
+        result.textContent = `❌ Faux. La bonne réponse était "${correct}".`;
+        result.style.color = "red";
+      }
+    }
+
+    function nextQuestion() {
+      current = (current + 1) % words.length;
+      loadQuestion();
+    }
+
+    // Démarrage
+    window.onload = loadQuestion;
+  </script>
+
+</body>
+</html>

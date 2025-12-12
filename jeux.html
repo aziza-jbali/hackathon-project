@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jeuxeducatif</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jeu de mémoire simple</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f2f2f2;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    .game-board {
+      width: 300px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+    .card {
+      background-color: #2196F3;
+      width: 120px;
+      height: 120px;
+      color: white;
+      font-size: 2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 10px;
+      user-select: none;
+    }
+    .card.flipped {
+      background-color: #fff;
+      color: #000;
+      border: 2px solid #2196F3;
+    }
+    .card.matched {
+      background-color: #4CAF50;
+      color: #fff;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Jeu de Mémoire</h1>
+<div class="game-board" id="board">
+  <!-- Les cartes seront générées ici -->
+</div>
+
+<script>
+  const symbols = ['🍎', '🍌', '🍎', '🍌']; // 2 paires
+  let flippedCards = [];
+  let lockBoard = false;
+
+  // Mélange aléatoire des cartes
+  function shuffle(array) {
+    return array.sort(() => 0.5 - Math.random());
+  }
+
+  function createBoard() {
+    const board = document.getElementById('board');
+    const shuffled = shuffle(symbols.slice());
+
+    shuffled.forEach((symbol, index) => {
+      const card = document.createElement('div');
+      card.classList.add('card');
+      card.dataset.symbol = symbol;
+      card.textContent = ''; // Masqué par défaut
+      card.addEventListener('click', flipCard);
+      board.appendChild(card);
+    });
+  }
+
+  function flipCard() {
+    if (lockBoard || this.classList.contains('flipped')) return;
+
+    this.classList.add('flipped');
+    this.textContent = this.dataset.symbol;
+    flippedCards.push(this);
+
+    if (flippedCards.length === 2) {
+      checkMatch();
+    }
+  }
+
+  function checkMatch() {
+    const [card1, card2] = flippedCards;
+    if (card1.dataset.symbol === card2.dataset.symbol) {
+      card1.classList.add('matched');
+      card2.classList.add('matched');
+      flippedCards = [];
+    } else {
+      lockBoard = true;
+      setTimeout(() => {
+        card1.classList.remove('flipped');
+        card2.classList.remove('flipped');
+        card1.textContent = '';
+        card2.textContent = '';
+        flippedCards = [];
+        lockBoard = false;
+      }, 1000);
+    }
+  }
+
+  createBoard();
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
